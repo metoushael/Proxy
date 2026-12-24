@@ -1,21 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ProxyShare" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Thème sombre permanent, couleurs statiques (pas de couleurs dynamiques) -->
+    <style name="Theme.ProxyShare" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/md_primary</item>
-        <item name="colorOnPrimary">@color/md_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/md_primaryContainer</item>
-        <item name="colorOnPrimaryContainer">@color/md_onPrimaryContainer</item>
-        <item name="colorSecondaryContainer">@color/md_secondaryContainer</item>
-        <item name="colorOnSecondaryContainer">@color/md_onSecondaryContainer</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
         <item name="colorSurface">@color/md_surface</item>
-        <item name="colorOnSurface">@color/md_onSurface</item>
-        <item name="colorSurfaceVariant">@color/md_surfaceVariant</item>
-        <item name="colorOnSurfaceVariant">@color/md_onSurfaceVariant</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/md_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
+        <item name="colorSurfaceContainerLow">@color/md_surface_container_low</item>
         <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
         <item name="android:colorBackground">@color/md_surface</item>
-        <item name="android:statusBarColor">@color/md_surface</item>
-        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowBackground">@color/terminal_black</item>
+        <item name="android:statusBarColor">@color/terminal_black</item>
+        <item name="android:navigationBarColor">@color/terminal_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Composants M3 personnalisés (terminal, coins nets) -->
+        <item name="materialButtonStyle">@style/Widget.ProxyShare.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.ProxyShare.Card</item>
+        <item name="navigationViewStyle">@style/Widget.ProxyShare.NavigationView</item>
+        <item name="android:textColorPrimary">@color/md_on_surface</item>
+        <item name="android:textColorHint">@color/green_dark</item>
     </style>
+
+    <!-- Splash : fond noir immédiat, sans transition claire -->
     <style name="Theme.ProxyShare.Splash">
-        <item name="android:windowBackground">@color/md_surface</item>
+        <item name="android:windowBackground">@color/terminal_black</item>
+        <item name="android:statusBarColor">@color/terminal_black</item>
+        <item name="android:navigationBarColor">@color/terminal_black</item>
+    </style>
+
+    <!-- Bouton M3 : monospace, coins 2dp -->
+    <style name="Widget.ProxyShare.Button" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.ProxyShare.Sharp</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay" />
+
+    <style name="ShapeAppearanceOverlay.ProxyShare" />
+
+    <style name="ShapeAppearanceOverlay.ProxyShare.Sharp">
+        <item name="cornerSize">2dp</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.ProxyShare.Circle">
+        <item name="cornerSize">90dp</item>
+    </style>
+
+    <!-- Carte M3 : bordure vert foncé, coins 2dp -->
+    <style name="Widget.ProxyShare.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/surface_card</item>
+        <item name="strokeColor">@color/divider_drawer</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">2dp</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+    </style>
+
+    <!-- Tiroir M3 -->
+    <style name="Widget.ProxyShare.NavigationView" parent="Widget.Material3.NavigationView">
+        <item name="android:background">@color/surface_drawer</item>
+        <item name="itemIconTint">@color/neon</item>
+        <item name="itemTextColor">@color/neon</item>
+        <item name="itemBackground">@drawable/bg_menu_item</item>
+        <item name="itemTextAppearance">@style/TextAppearance.ProxyShare.MenuItem</item>
+        <item name="itemVerticalPadding">4dp</item>
+    </style>
+
+    <style name="TextAppearance.ProxyShare.MenuItem" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textColor">@color/neon</item>
     </style>
 </resources>
