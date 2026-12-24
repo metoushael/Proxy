@@ -16,4 +16,4 @@ Le mot de passe (authentification Basic) n’est pas chiffré sur le réseau loc
 - `util` : adresse IP et identifiants
 
 ## Compilation
-Material Components 1.5.0 ou plus est nécessaire (Material 3).
+JDK 17, Gradle 9.9.4, Android Gradle Plugin 9.5.3, SDK 37. Android 6.0 ou plus.

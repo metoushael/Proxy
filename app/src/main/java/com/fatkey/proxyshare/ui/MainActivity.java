@@ -1,10 +1,13 @@
 package com.fatkey.proxyshare.ui;
 
 import android.content.*;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
+import java.util.ArrayList;
+import java.util.List;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import com.fatkey.proxyshare.R;
@@ -12,14 +15,14 @@ import com.fatkey.proxyshare.service.ProxyService;
 import com.fatkey.proxyshare.util.Credentials;
 import com.fatkey.proxyshare.util.WifiUtils;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 public class MainActivity extends AppCompatActivity {
     private ProxyService service;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private TextView status, devices, address, credentials;
     private Button toggle;
-    private SwitchMaterial auth;
+    private MaterialSwitch auth;
 
     private final ServiceConnection connection = new ServiceConnection() {
         @Override public void onServiceConnected(ComponentName n, IBinder b) {
@@ -52,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
 
         toggle.setOnClickListener(v -> {
             if (service != null && service.isRunning()) service.stopProxy();
-            else ContextCompat.startForegroundService(this, new Intent(this, ProxyService.class));
+            else requestThenStart();
             handler.postDelayed(this::refresh, 200);
         });
 
@@ -65,6 +68,34 @@ public class MainActivity extends AppCompatActivity {
         });
 
         ((MaterialToolbar) findViewById(R.id.toolbar)).setOnMenuItemClickListener(this::onMenu);
+    }
+
+    // Android 17 : réseau local. Android 13 : notifications.
+    private static final String LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK";
+
+    private void requestThenStart() {
+        List<String> missing = new ArrayList<>();
+        if (Build.VERSION.SDK_INT >= 37 && !granted(LOCAL_NETWORK)) missing.add(LOCAL_NETWORK);
+        if (Build.VERSION.SDK_INT >= 33 && !granted("android.permission.POST_NOTIFICATIONS"))
+            missing.add("android.permission.POST_NOTIFICATIONS");
+        if (missing.isEmpty()) startProxy();
+        else requestPermissions(missing.toArray(new String[0]), 1);
+    }
+
+    private boolean granted(String permission) {
+        return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void startProxy() {
+        ContextCompat.startForegroundService(this, new Intent(this, ProxyService.class));
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code != 1 || permissions.length == 0) return;
+        if (Build.VERSION.SDK_INT >= 37 && !granted(LOCAL_NETWORK))
+            Toast.makeText(this, R.string.network_denied, Toast.LENGTH_LONG).show();
+        else startProxy();
     }
 
     private boolean onMenu(MenuItem item) {
