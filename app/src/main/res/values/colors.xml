@@ -1,14 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="md_primary">#006E1C</color>
-    <color name="md_onPrimary">#FFFFFF</color>
-    <color name="md_primaryContainer">#94F990</color>
-    <color name="md_onPrimaryContainer">#002204</color>
-    <color name="md_secondaryContainer">#D5E8CF</color>
-    <color name="md_onSecondaryContainer">#101F10</color>
-    <color name="md_surface">#FCFDF6</color>
-    <color name="md_onSurface">#1A1C19</color>
-    <color name="md_surfaceVariant">#DEE5D8</color>
-    <color name="md_onSurfaceVariant">#424940</color>
-    <color name="md_outline">#72796F</color>
+    <!-- Palette « cyber hacker » — thème toujours sombre -->
+    <color name="terminal_black">#000000</color>
+    <color name="neon">#39FF14</color>
+    <color name="green_dark">#007A20</color>
+    <color name="green_edge">#1A5F2A</color>
+    <color name="red_stop">#FF4444</color>
+
+    <!-- Surfaces dérivées (noirs très verts) -->
+    <color name="surface_card">#060C06</color>
+    <color name="surface_drawer">#060A06</color>
+    <color name="surface_pressed">#0D1F0D</color>
+    <color name="line_dim">#0D2D0D</color>
+    <color name="divider_drawer">#1A3D1A</color>
+
+    <!-- Textes : contraste élevé sur noir -->
+    <color name="text_body">#E6FFE6</color>
+    <color name="text_soft">#C8FFD2</color>
+
+    <!-- M3 : mappings de rôles -->
+    <color name="md_primary">#39FF14</color>
+    <color name="md_on_primary">#000000</color>
+    <color name="md_primary_container">#007A20</color>
+    <color name="md_on_primary_container">#FFFFFF</color>
+    <color name="md_secondary">#39FF14</color>
+    <color name="md_on_secondary">#000000</color>
+    <color name="md_secondary_container">#0D2D0D</color>
+    <color name="md_on_secondary_container">#39FF14</color>
+    <color name="md_tertiary">#FF4444</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_error">#FF4444</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#3D0A0A</color>
+    <color name="md_on_error_container">#FFB3B3</color>
+    <color name="md_surface">#000000</color>
+    <color name="md_on_surface">#E6FFE6</color>
+    <color name="md_surface_variant">#060C06</color>
+    <color name="md_on_surface_variant">#C8FFD2</color>
+    <color name="md_surface_container">#060C06</color>
+    <color name="md_surface_container_high">#0A140A</color>
+    <color name="md_surface_container_highest">#0F1F12</color>
+    <color name="md_surface_container_low">#030603</color>
+    <color name="md_outline">#1A5F2A</color>
+    <color name="md_outline_variant">#0D2D0D</color>
 </resources>

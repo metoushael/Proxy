@@ -18,15 +18,23 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ProxyShare">
 
+        <!-- SPLASH : activité de démarrage (pluie Matrix + boot terminal) -->
         <activity
-            android:name=".ui.MainActivity"
+            android:name=".ui.SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.ProxyShare.Splash">
+            android:theme="@style/Theme.ProxyShare.Splash"
+            android:noHistory="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- MAIN : activité principale -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
 
         <service
             android:name=".service.ProxyService"

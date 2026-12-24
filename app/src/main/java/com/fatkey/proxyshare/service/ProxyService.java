@@ -68,7 +68,7 @@ public class ProxyService extends Service {
         return new NotificationCompat.Builder(this, CHANNEL)
                 .setContentTitle(getString(R.string.app_name))
                 .setContentText(getString(R.string.notif_active))
-                .setSmallIcon(android.R.drawable.ic_menu_share)
+                .setSmallIcon(R.drawable.ic_notification)
                 .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), f))
                 .addAction(0, getString(R.string.stop),
                         PendingIntent.getService(this, 0, new Intent(this, ProxyService.class).setAction(STOP), f))

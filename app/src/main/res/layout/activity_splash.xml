@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splashRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Pluie de code Matrix en arrière-plan -->
+    <com.fatkey.proxyshare.ui.MatrixRainView
+        android:id="@+id/matrixRain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.18"/>
+
+    <!-- Overlay sombre pour lisibilité -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#88000000"/>
+
+    <!-- Contenu principal centré -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
+
+        <!-- Logo -->
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_logo"
+            android:contentDescription="@string/app_name"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Nom de l'app style terminal -->
+        <TextView
+            android:id="@+id/tvSplashLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/splash_logo"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="#39FF14"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.25"
+            android:layout_marginBottom="6dp"/>
+
+        <!-- Sous-titre -->
+        <TextView
+            android:id="@+id/tvSplashTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/splash_tagline"
+            android:textSize="12sp"
+            android:textColor="#007A20"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="48dp"/>
+
+        <!-- Log de boot terminal -->
+        <TextView
+            android:id="@+id/tvBootLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="12sp"
+            android:textColor="#39FF14"
+            android:fontFamily="monospace"
+            android:lineSpacingMultiplier="1.6"
+            android:layout_marginBottom="48dp"/>
+
+    </LinearLayout>
+
+    <!-- Credit en bas -->
+    <TextView
+        android:id="@+id/tvSplashCredit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:text="@string/credit"
+        android:textSize="12sp"
+        android:textColor="#007A20"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.05"/>
+
+</FrameLayout>
