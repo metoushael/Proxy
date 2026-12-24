@@ -1,0 +1,65 @@
+name: Build et release
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.0.2'
+
+      - name: Calculer la version
+        run: |
+          last=$(git tag -l 'v[0-9]*' --sort=-v:refname | head -n1)
+          if [ -z "$last" ]; then
+            next=1.0.0
+          else
+            IFS=. read -r major minor patch <<< "${last#v}"
+            log=$(git log "$last"..HEAD --format=%B)
+            if grep -qE '^[a-z]+(\(.+\))?!:|BREAKING CHANGE' <<< "$log"; then
+              next=$((major+1)).0.0
+            elif grep -qE '^feat(\(.+\))?:' <<< "$log"; then
+              next=$major.$((minor+1)).0
+            else
+              next=$major.$minor.$((patch+1))
+            fi
+          fi
+          echo "VERSION=$next" >> "$GITHUB_ENV"
+
+      - name: Compiler
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+            type=release
+          else
+            echo "::warning::Aucune clé de signature : APK debug"
+            type=debug
+          fi
+          gradle "assemble${type^}" -PversionName="$VERSION" -PversionCode="$GITHUB_RUN_NUMBER"
+          cp app/build/outputs/apk/$type/app-$type.apk "ProxyShare-$VERSION.apk"
+
+      - name: Publier le tag et la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" "ProxyShare-$VERSION.apk" --target "$GITHUB_SHA" --title "ProxyShare $VERSION" --generate-notes

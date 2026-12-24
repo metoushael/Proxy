@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Fond hexagone stylisé -->
+    <path
+        android:pathData="M60,4 L108,30 L108,90 L60,116 L12,90 L12,30 Z"
+        android:fillColor="#0D1117"
+        android:strokeColor="#39FF14"
+        android:strokeWidth="1.5"/>
+
+    <!-- Lignes de circuit internes -->
+    <path
+        android:pathData="M30,60 L45,60 M75,60 L90,60"
+        android:strokeColor="#39FF14"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"/>
+    <path
+        android:pathData="M45,45 L45,75 M75,45 L75,75"
+        android:strokeColor="#1A5F2A"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"/>
+
+    <!-- Lettre P stylisée (ProxyShare) -->
+    <path
+        android:pathData="M42,38 L42,82 M42,38 L62,38 Q72,38 72,50 Q72,62 62,62 L42,62"
+        android:strokeColor="#39FF14"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="square"
+        android:fillColor="#00000000"/>
+
+    <!-- Flèche réseau droite -->
+    <path
+        android:pathData="M68,74 L82,74 L78,70 M82,74 L78,78"
+        android:strokeColor="#39FF14"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="square"
+        android:fillColor="#00000000"/>
+
+    <!-- Noeud de connexion -->
+    <path
+        android:pathData="M86,74 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#39FF14"/>
+
+    <!-- Points aux angles (style circuit) -->
+    <path
+        android:pathData="M38,38 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"
+        android:fillColor="#1A5F2A"/>
+    <path
+        android:pathData="M38,82 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"
+        android:fillColor="#1A5F2A"/>
+
+    <!-- Indicateur signal coin sup droit -->
+    <path
+        android:pathData="M88,28 L88,36 M92,30 L92,36 M96,26 L96,36"
+        android:strokeColor="#39FF14"
+        android:strokeWidth="2"
+        android:strokeLineCap="square"
+        android:fillColor="#00000000"/>
+</vector>

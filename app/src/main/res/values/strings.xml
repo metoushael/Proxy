@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ProxyShare</string>
+    <string name="start">Démarrer le partage</string>
+    <string name="stop">Arrêter</string>
+    <string name="online">En ligne</string>
+    <string name="offline">Hors ligne</string>
+    <string name="devices">Appareils connectés : %1$d</string>
+    <string name="address">Adresse du proxy</string>
+    <string name="no_network">Aucun réseau local</string>
+    <string name="credentials">Utilisateur : %1$s\nMot de passe : %2$s</string>
+    <string name="open_warning">Proxy ouvert : tout appareil du réseau peut l\’utiliser.</string>
+    <string name="auth">Exiger un mot de passe</string>
+    <string name="auth_help">Modifiable à l\’arrêt. Désactivez si un appareil ne permet pas de saisir un mot de passe.</string>
+    <string name="copy">Copier l\’adresse</string>
+    <string name="copied">Adresse copiée</string>
+    <string name="guide_title">Connecter un appareil</string>
+    <string name="guide">1. Connectez-le à votre hotspot.\n2. Dans les réglages Wi-Fi, choisissez Proxy manuel.\n3. Saisissez l\’adresse IP et le port 8080.\n4. Entrez le mot de passe si l\’appareil le demande.</string>
+    <string name="contact">Nous contacter</string>
+    <string name="share">Partager l\’application</string>
+    <string name="share_text">ProxyShare : partage ton VPN via hotspot\nhttps://kreyacomm.me</string>
+    <string name="notif_active">Partage actif</string>
+    <string name="port_busy">Impossible de démarrer : le port 8080 est occupé</string>
+</resources>
